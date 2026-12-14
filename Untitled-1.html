@@ -68,10 +68,10 @@
         <!-- Карточка календаря -->
         <section class="card calendar-card">
           <div class="card__header">
-            <h2 class="card__title">Июнь 2025</h2>
+            <h2 class="card__title" id="calendar-title">Июнь 2025</h2>
             <div class="calendar-nav">
-              <button type="button" class="calendar-nav__btn" aria-label="Предыдущий месяц">&lsaquo;</button>
-              <button type="button" class="calendar-nav__btn" aria-label="Следующий месяц">&rsaquo;</button>
+              <button type="button" class="calendar-nav__btn" id="prev-month" aria-label="Предыдущий месяц">&lsaquo;</button>
+              <button type="button" class="calendar-nav__btn" id="next-month" aria-label="Следующий месяц">&rsaquo;</button>
             </div>
           </div>
 
@@ -86,43 +86,8 @@
               <span>Вс</span>
             </div>
 
-            <div class="calendar__days">
-              <!-- 1 неделя -->
-              <button type="button" class="day day--disabled" disabled>26</button>
-              <button type="button" class="day day--disabled" disabled>27</button>
-              <button type="button" class="day day--disabled" disabled>28</button>
-              <button type="button" class="day day--disabled" disabled>29</button>
-              <button type="button" class="day day--disabled" disabled>30</button>
-              <button type="button" class="day day--disabled" disabled>31</button>
-              <button type="button" class="day day--disabled" disabled>1</button>
-
-              <!-- 2 неделя -->
-              <button type="button" class="day day--available">2</button>
-              <button type="button" class="day day--available day--selected">3</button>
-              <button type="button" class="day day--available">4</button>
-              <button type="button" class="day day--available">5</button>
-              <button type="button" class="day day--available">6</button>
-              <button type="button" class="day day--disabled" disabled>7</button>
-              <button type="button" class="day day--disabled" disabled>8</button>
-
-              <!-- 3 неделя -->
-              <button type="button" class="day day--available">9</button>
-              <button type="button" class="day day--available">10</button>
-              <button type="button" class="day day--available">11</button>
-              <button type="button" class="day day--available">12</button>
-              <button type="button" class="day day--available">13</button>
-              <button type="button" class="day day--available">14</button>
-              <button type="button" class="day day--available">15</button>
-
-              <!-- 4 неделя -->
-              <button type="button" class="day day--available">16</button>
-              <button type="button" class="day day--available">17</button>
-              <button type="button" class="day day--available">18</button>
-              <button type="button" class="day day--available">19</button>
-              <button type="button" class="day day--available">20</button>
-              <button type="button" class="day day--available">21</button>
-              <button type="button" class="day day--available">22</button>
-            </div>
+            <!-- Сюда JS рендерит дни -->
+            <div class="calendar__days" id="calendar-days"></div>
           </div>
         </section>
 
@@ -132,34 +97,24 @@
             <h2 class="card__title">Доступное время</h2>
           </div>
 
-          <div class="slots">
-            <button type="button" class="slot slot--free">10:00</button>
-            <button type="button" class="slot slot--busy" disabled>
-              <span class="slot__time">11:00</span>
-              <span class="slot__status">Занято</span>
-            </button>
-            <button type="button" class="slot slot--free slot--selected">12:00</button>
-            <button type="button" class="slot slot--busy" disabled>
-              <span class="slot__time">13:00</span>
-              <span class="slot__status">Занято</span>
-            </button>
-            <button type="button" class="slot slot--free">14:00</button>
-            <button type="button" class="slot slot--free">15:00</button>
-            <button type="button" class="slot slot--free">16:00</button>
-            <button type="button" class="slot slot--free">17:00</button>
-          </div>
+          <!-- Сюда JS рендерит слоты -->
+          <div class="slots" id="time-slots"></div>
         </section>
       </div>
 
       <!-- Итог выбора -->
       <div class="selection-summary">
-        <p class="selection-summary__row"><strong>Дата:</strong> 3 июня 2025, вторник</p>
-        <p class="selection-summary__row"><strong>Время:</strong> 12:00</p>
+        <p class="selection-summary__row">
+          <strong>Дата:</strong> <span id="summary-date">3 июня 2025, вторник</span>
+        </p>
+        <p class="selection-summary__row">
+          <strong>Время:</strong> <span id="summary-time">12:00</span>
+        </p>
       </div>
 
       <!-- Кнопка подтверждения -->
       <div class="action-block">
-        <button type="button" class="btn-confirm">выбрать</button>
+        <button type="button" class="btn-confirm" id="confirm-btn">выбрать</button>
       </div>
     </div>
   </main>
@@ -208,5 +163,7 @@
     </div>
   </footer>
 
+  <!-- Скрипт в самом низу body -->
+  <script src="script.js"></script>
 </body>
 </html>
